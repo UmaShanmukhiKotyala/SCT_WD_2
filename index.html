@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Stopwatch</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #e0f2ff, #b3e5fc);
+}
+
+/* Card */
+.app{
+    width:90%;
+    max-width:380px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+/* Title */
+h1{
+    color:#0284c7;
+    margin-bottom:15px;
+}
+
+/* Timer */
+#display{
+    font-size:3rem;
+    font-weight:600;
+    color:#0369a1;
+    margin:20px 0;
+    letter-spacing:2px;
+}
+
+/* Buttons */
+.controls{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+/* Colors */
+.start{background:#38bdf8; color:white;}
+.pause{background:#7dd3fc; color:#033a5b;}
+.reset{background:#e0f2fe; color:#0369a1;}
+.lap{background:#bae6fd; color:#075985;}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Lap list */
+.laps{
+    margin-top:20px;
+    max-height:150px;
+    overflow-y:auto;
+}
+
+.lap-item{
+    background:white;
+    padding:8px 12px;
+    border-radius:8px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:#0369a1;
+}
+
+/* Scrollbar */
+.laps::-webkit-scrollbar{
+    width:5px;
+}
+.laps::-webkit-scrollbar-thumb{
+    background:#7dd3fc;
+    border-radius:10px;
+}
+
+/* Mobile */
+@media(max-width:400px){
+    #display{font-size:2.4rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>Stopwatch</h1>
+
+    <div id="display">00:00:00</div>
+
+    <div class="controls">
+        <button class="start" onclick="start()">Start</button>
+        <button class="pause" onclick="pause()">Pause</button>
+        <button class="reset" onclick="reset()">Reset</button>
+        <button class="lap" onclick="lap()">Lap</button>
+    </div>
+
+    <div class="laps" id="laps"></div>
+</div>
+
+<script>
+let sec=0, min=0, hr=0;
+let timer=null;
+
+function updateDisplay(){
+    let h=hr<10?"0"+hr:hr;
+    let m=min<10?"0"+min:min;
+    let s=sec<10?"0"+sec:sec;
+    document.getElementById("display").innerText=`${h}:${m}:${s}`;
+}
+
+function stopwatch(){
+    sec++;
+    if(sec==60){sec=0;min++;}
+    if(min==60){min=0;hr++;}
+    updateDisplay();
+}
+
+function start(){
+    if(timer!==null) return;
+    timer=setInterval(stopwatch,1000);
+}
+
+function pause(){
+    clearInterval(timer);
+    timer=null;
+}
+
+function reset(){
+    clearInterval(timer);
+    timer=null;
+    sec=min=hr=0;
+    updateDisplay();
+    document.getElementById("laps").innerHTML="";
+}
+
+function lap(){
+    let lapTime=document.getElementById("display").innerText;
+
+    let div=document.createElement("div");
+    div.className="lap-item";
+    div.innerHTML=`<span>Lap ${document.getElementById("laps").children.length+1}</span><span>${lapTime}</span>`;
+
+    document.getElementById("laps").prepend(div);
+}
+</script>
+
+</body>
+</html>
