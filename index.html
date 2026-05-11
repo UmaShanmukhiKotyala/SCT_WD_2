@@ -6,11 +6,12 @@
 <title>Sky Stopwatch</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: "Segoe UI", sans-serif;
+    font-family:"Segoe UI",sans-serif;
 }
 
 body{
@@ -18,159 +19,328 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background: linear-gradient(135deg, #e0f2ff, #b3e5fc);
+    background:linear-gradient(
+        135deg,
+        #7cc4f0,
+        #3b82c4,
+        #2563eb
+    );
+    overflow:hidden;
 }
 
-/* Card */
+/* APP CARD */
+
 .app{
     width:90%;
-    max-width:380px;
-    background: rgba(255,255,255,0.6);
-    backdrop-filter: blur(12px);
-    border-radius:25px;
-    padding:25px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width:400px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:28px;
+    padding:30px;
     text-align:center;
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.18),
+        inset 0 0 10px rgba(255,255,255,0.1);
+    animation:fadeIn 0.8s ease;
 }
 
-/* Title */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TITLE */
+
 h1{
-    color:#0284c7;
-    margin-bottom:15px;
+    color:white;
+    font-size:2rem;
+    margin-bottom:18px;
+    letter-spacing:1px;
 }
 
-/* Timer */
+/* DISPLAY */
+
 #display{
-    font-size:3rem;
-    font-weight:600;
-    color:#0369a1;
-    margin:20px 0;
-    letter-spacing:2px;
+    font-size:3.4rem;
+    font-weight:700;
+    color:white;
+    margin:25px 0;
+    letter-spacing:3px;
+    text-shadow:0 0 15px rgba(255,255,255,0.4);
 }
 
-/* Buttons */
+/* CONTROLS */
+
 .controls{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:10px;
+    gap:12px;
 }
+
+/* BUTTONS */
 
 button{
-    padding:12px;
+    padding:14px;
     border:none;
-    border-radius:12px;
-    font-size:14px;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:600;
     cursor:pointer;
     transition:0.25s;
+    color:white;
 }
 
-/* Colors */
-.start{background:#38bdf8; color:white;}
-.pause{background:#7dd3fc; color:#033a5b;}
-.reset{background:#e0f2fe; color:#0369a1;}
-.lap{background:#bae6fd; color:#075985;}
+/* BUTTON COLORS */
+
+.start{
+    background:#0ea5e9;
+}
+
+.pause{
+    background:#2563eb;
+}
+
+.reset{
+    background:#1e40af;
+}
+
+.lap{
+    background:#0284c7;
+}
 
 button:hover{
-    transform:translateY(-2px);
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 8px 18px rgba(0,0,0,0.18);
 }
 
-/* Lap list */
+button:active{
+    transform:scale(0.98);
+}
+
+/* LAPS */
+
 .laps{
-    margin-top:20px;
-    max-height:150px;
+    margin-top:22px;
+    max-height:180px;
     overflow-y:auto;
+    padding-right:4px;
 }
 
 .lap-item{
-    background:white;
-    padding:8px 12px;
-    border-radius:8px;
-    margin-bottom:8px;
+    background:rgba(255,255,255,0.2);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    padding:10px 14px;
+    border-radius:12px;
+    margin-bottom:10px;
     display:flex;
     justify-content:space-between;
-    font-size:13px;
-    color:#0369a1;
+    align-items:center;
+    color:white;
+    font-size:14px;
+    animation:slide 0.3s ease;
 }
 
-/* Scrollbar */
-.laps::-webkit-scrollbar{
-    width:5px;
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
 }
+
+/* SCROLLBAR */
+
+.laps::-webkit-scrollbar{
+    width:6px;
+}
+
 .laps::-webkit-scrollbar-thumb{
-    background:#7dd3fc;
+    background:#93c5fd;
     border-radius:10px;
 }
 
-/* Mobile */
-@media(max-width:400px){
-    #display{font-size:2.4rem;}
+/* MOBILE */
+
+@media(max-width:420px){
+
+    .app{
+        padding:24px;
+    }
+
+    #display{
+        font-size:2.7rem;
+    }
+
+    button{
+        padding:12px;
+        font-size:14px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
 <div class="app">
-    <h1>Stopwatch</h1>
+
+    <h1>⏱ Stopwatch</h1>
 
     <div id="display">00:00:00</div>
 
     <div class="controls">
+
         <button class="start" onclick="start()">Start</button>
-        <button class="pause" onclick="pause()">Pause</button>
+
+        <button class="pause" id="pauseBtn" onclick="togglePause()">
+            Pause
+        </button>
+
         <button class="reset" onclick="reset()">Reset</button>
+
         <button class="lap" onclick="lap()">Lap</button>
+
     </div>
 
     <div class="laps" id="laps"></div>
+
 </div>
 
 <script>
-let sec=0, min=0, hr=0;
-let timer=null;
+
+let sec = 0;
+let min = 0;
+let hr = 0;
+
+let timer = null;
+let paused = false;
+
+/* UPDATE DISPLAY */
 
 function updateDisplay(){
-    let h=hr<10?"0"+hr:hr;
-    let m=min<10?"0"+min:min;
-    let s=sec<10?"0"+sec:sec;
-    document.getElementById("display").innerText=`${h}:${m}:${s}`;
+
+    let h = hr < 10 ? "0" + hr : hr;
+    let m = min < 10 ? "0" + min : min;
+    let s = sec < 10 ? "0" + sec : sec;
+
+    document.getElementById("display").innerText =
+        `${h}:${m}:${s}`;
 }
+
+/* STOPWATCH */
 
 function stopwatch(){
+
     sec++;
-    if(sec==60){sec=0;min++;}
-    if(min==60){min=0;hr++;}
+
+    if(sec == 60){
+        sec = 0;
+        min++;
+    }
+
+    if(min == 60){
+        min = 0;
+        hr++;
+    }
+
     updateDisplay();
 }
+
+/* START */
 
 function start(){
-    if(timer!==null) return;
-    timer=setInterval(stopwatch,1000);
+
+    if(timer !== null) return;
+
+    timer = setInterval(stopwatch,1000);
+
+    paused = false;
+
+    document.getElementById("pauseBtn").innerText = "Pause";
 }
 
-function pause(){
-    clearInterval(timer);
-    timer=null;
+/* PAUSE / RESUME */
+
+function togglePause(){
+
+    let btn = document.getElementById("pauseBtn");
+
+    if(timer !== null){
+
+        clearInterval(timer);
+        timer = null;
+
+        paused = true;
+
+        btn.innerText = "Resume";
+    }
+
+    else if(paused){
+
+        timer = setInterval(stopwatch,1000);
+
+        paused = false;
+
+        btn.innerText = "Pause";
+    }
 }
+
+/* RESET */
 
 function reset(){
+
     clearInterval(timer);
-    timer=null;
-    sec=min=hr=0;
+
+    timer = null;
+
+    paused = false;
+
+    sec = 0;
+    min = 0;
+    hr = 0;
+
     updateDisplay();
-    document.getElementById("laps").innerHTML="";
+
+    document.getElementById("laps").innerHTML = "";
+
+    document.getElementById("pauseBtn").innerText = "Pause";
 }
+
+/* LAP */
 
 function lap(){
-    let lapTime=document.getElementById("display").innerText;
 
-    let div=document.createElement("div");
-    div.className="lap-item";
-    div.innerHTML=`<span>Lap ${document.getElementById("laps").children.length+1}</span><span>${lapTime}</span>`;
+    if(hr == 0 && min == 0 && sec == 0) return;
 
-    document.getElementById("laps").prepend(div);
+    let lapTime =
+        document.getElementById("display").innerText;
+
+    let lapContainer =
+        document.getElementById("laps");
+
+    let div = document.createElement("div");
+
+    div.className = "lap-item";
+
+    div.innerHTML = `
+        <span>Lap ${lapContainer.children.length + 1}</span>
+        <span>${lapTime}</span>
+    `;
+
+    lapContainer.prepend(div);
 }
+
 </script>
 
 </body>
